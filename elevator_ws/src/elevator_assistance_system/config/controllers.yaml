@@ -1,0 +1,33 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    door_controller:
+      type: position_controllers/JointPositionController
+
+    cabinet_controller:
+      type: position_controllers/JointPositionController
+
+door_controller:
+  ros__parameters:
+    joint: door_slide_joint
+
+cabinet_controller:
+  ros__parameters:
+    joint: cabinet_hinge_joint
+
+
+
+elevator_controller:
+  type: "joint_trajectory_controller/JointTrajectoryController"
+  joints:
+    - "elevator::cabin_guide_joint"
+    - "elevator::door_slide_joint"
+    - "elevator::cabinet_hinge_joint"
+  gains:
+    elevator::cabin_guide_joint: {p: 100.0, i: 0.1, d: 10.0}
+    elevator::door_slide_joint: {p: 100.0, i: 0.1, d: 10.0}
+    elevator::cabinet_hinge_joint: {p: 100.0, i: 0.1, d: 10.0}

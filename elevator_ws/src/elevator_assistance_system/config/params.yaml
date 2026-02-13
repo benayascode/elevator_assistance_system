@@ -1,0 +1,15 @@
+elevator_assistance_system:
+  ros__parameters:
+    floors: 7
+    height_per_floor: 3.0
+    cabin_speed: 1.0
+    door_open_time: 4.0
+    stuck_timeout: 10.0
+    state_publish_rate: 5.0
+    # User request simulator: set <= 0 to disable automatic "panic" (prevents mid-run emergency stops).
+    panic_after_requests: 0
+    request_period: 12.0
+    # Door travel per panel (two-panel split door); 0.4 = half-open by default
+    door_open_distance: 0.4
+    door_speed: 0.6
+
